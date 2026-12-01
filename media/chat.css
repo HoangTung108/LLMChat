@@ -308,3 +308,5 @@ article.assistant .content { min-width: 0; }
 .chat-page #send:disabled { opacity: .42; }
 .submit-action svg { display: block; pointer-events: none; }
 .submit-action:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
+.preview-edit { display: block; max-width: 100%; margin: 7px 0; padding: 5px 9px; overflow-wrap: anywhere; text-align: left; border: 1px solid var(--vscode-button-border, transparent); border-radius: 6px; background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
+.preview-edit:hover { background: var(--vscode-button-secondaryHoverBackground); }

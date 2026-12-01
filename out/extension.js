@@ -1,4 +1,5 @@
 "use strict";
+const workspaceEdits = require('./workspaceEdits');
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -150,6 +151,7 @@ function activate(context) {
     const firstCheck = setTimeout(checkUpdates, 5000);
     const periodicCheck = setInterval(checkUpdates, 6 * 60 * 60 * 1000);
     context.subscriptions.push({ dispose() { clearTimeout(firstCheck); clearInterval(periodicCheck); } });
+    const previewEdit = workspaceEdits.changes(context);
     const startRouter = (0, router_1.bundledRouter)(context, checkUpdates);
     let settingsTab;
     const media = vscode.Uri.joinPath(context.extensionUri, 'media');
@@ -316,6 +318,10 @@ function activate(context) {
             });
             const listener = view.webview.onDidReceiveMessage(async (message) => {
                 switch (message?.type) {
+                    case 'previewEdit':
+                        try { await previewEdit(message.proposal); }
+                        catch (error) { void vscode.window.showErrorMessage(error.message); }
+                        return;
                     case 'pickFiles': {
                         if (picking || pending)
                             return;
@@ -406,7 +412,7 @@ function activate(context) {
                     if (selectedSkill)
                         await progress('Preparing skill');
                     const skill = await resolveSkill(selectedSkill, context);
-                    let prompt = message.text.trim();
+                    let prompt = message.text.trim() + await workspaceEdits.editorContext();
                     const attached = Array.isArray(message.files) ?
                         [...new Set(message.files)].slice(0, 5).flatMap(id => {
                             const uri = attachments.get(id);
@@ -441,7 +447,7 @@ function activate(context) {
                     }
                     request.signal.throwIfAborted();
                     await progress('Sending request');
-                    const result = await getResponse(context, prompt, model, skill, normalizeTurns(message.turns), request.signal, async (delta) => {
+                    const result = await getResponse(context, prompt, model, [skill, workspaceEdits.instructions].filter(Boolean).join('\n\n'), normalizeTurns(message.turns), request.signal, async (delta) => {
                         if (pending === request)
                             await view.webview.postMessage({ type: 'delta', id: message.id, delta });
                     }, progress);

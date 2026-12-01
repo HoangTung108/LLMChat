@@ -142,9 +142,24 @@ function renderQuota(metrics) {
 
 function formatAnswer(body, text) {
   body.replaceChildren();
-  const blocks = text.replace(/\r\n/g, "\n").split(/^ {0,3}\x60{3}[^\n]*\n([\s\S]*?)^ {0,3}\x60{3}[ \t]*(?:\n|$)/gm);
+  const blocks = text.replace(/\r\n/g, '\n').split(/^ {0,3}\x60{3}([^\n]*)\n([\s\S]*?)^ {0,3}\x60{3}[ \t]*(?:\n|$)/gm);
   blocks.forEach((block, index) => {
-    if (index % 2) {
+    if (index % 3 === 1) return;
+    if (index % 3 === 2) {
+      if (blocks[index - 1].trim() === 'llmchat-edit') {
+        try {
+          const proposal = JSON.parse(block);
+          if (typeof proposal.path === 'string' && typeof proposal.before === 'string' && typeof proposal.after === 'string') {
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'preview-edit';
+            button.textContent = 'Review edit: ' + proposal.path;
+            button.addEventListener('click', () => vscode.postMessage({ type: 'previewEdit', proposal: block }));
+            body.append(button);
+            return;
+          }
+        } catch { /* Display malformed proposals as plain code. */ }
+      }
       const pre = document.createElement('pre');
       const code = document.createElement('code');
       code.textContent = block.replace(/\n$/, '');

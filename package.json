@@ -102,9 +102,10 @@
     }
   },
   "scripts": {
-    "check": "node --check out/extension.js && node --check out/router.js && node --check out/routerUpdates.js && node --check media/chat.js && node --check media/settings.js && node --check scripts/run-chat.js && node --check scripts/standalone.js && node --check standalone/chat.js",
-    "chat": "node scripts/standalone.js",
-    "chat:vscode": "node scripts/run-chat.js"
+    "check": "node --check out/extension.js && node --check out/router.js && node --check out/routerUpdates.js && node --check media/chat.js && node --check media/settings.js && node --check scripts/run-chat.js && node --check scripts/standalone.js && node --check standalone/chat.js && node --check out/workspaceEdits.js",
+    "chat": "node scripts/run-chat.js",
+    "chat:vscode": "node scripts/run-chat.js",
+    "chat:browser": "node scripts/standalone.js"
   },
   "__metadata": {
     "installedTimestamp": 1796133347551,
