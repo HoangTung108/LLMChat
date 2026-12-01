@@ -1,5 +1,5 @@
 {
-  "name": "llmchat",
+  "name": "llmchat-workspace",
   "displayName": "LLMChat",
   "description": "Chat in VS Code with FreeLLMAPI and automatic desktop runtime updates.",
   "version": "1.2.1",
