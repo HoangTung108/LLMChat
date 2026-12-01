@@ -1,0 +1,139 @@
+{
+  "name": "llmchat",
+  "displayName": "LLMchat",
+  "description": "Chat in VS Code with FreeLLMAPI and automatic desktop runtime updates.",
+  "version": "1.2.0",
+  "publisher": "Hwang",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:llmchat.openChat",
+    "onCommand:llmchat.toggleChat",
+    "onCommand:llmchat.focusChat",
+    "onView:llmchat-panel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "llmchat.openChat",
+        "title": "Open LLMchat",
+        "category": "LLMchat"
+      },
+      {
+        "command": "llmchat.toggleChat",
+        "title": "Toggle LLMchat",
+        "category": "LLMchat"
+      },
+      {
+        "command": "llmchat.focusChat",
+        "title": "Focus LLMchat",
+        "category": "LLMchat"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "llmchat",
+          "title": "LLMchat",
+          "icon": "chat.svg"
+        }
+      ]
+    },
+    "views": {
+      "llmchat": [
+        {
+          "id": "llmchat-panel",
+          "name": "LLMchat",
+          "type": "webview"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "llmchat.openChat",
+          "when": "true"
+        },
+        {
+          "command": "llmchat.toggleChat",
+          "when": "true"
+        },
+        {
+          "command": "llmchat.focusChat",
+          "when": "true"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "llmchat.toggleChat",
+        "key": "ctrl+shift+c",
+        "mac": "cmd+shift+c",
+        "when": "true"
+      }
+    ],
+    "configuration": {
+      "title": "LLMchat",
+      "properties": {
+        "llmchat.endpoint": {
+          "type": "string",
+          "scope": "application",
+          "default": "http://127.0.0.1:31415/v1/responses",
+          "description": "Full Responses or Chat Completions API URL."
+        },
+        "llmchat.model": {
+          "type": "string",
+          "scope": "application",
+          "default": "auto",
+          "description": "Default model ID."
+        },
+        "llmchat.skillsPath": {
+          "type": "string",
+          "default": "",
+          "scope": "application",
+          "description": "Absolute directory containing agent skills, each in its own folder with a SKILL.md file. Empty uses the LLMchat storage folder."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "node --check out/extension.js && node --check out/router.js && node --check out/routerUpdates.js && node --check media/chat.js && node --check media/settings.js",
+    "package": "vsce package",
+    "vscode:prepublish": "npm run check"
+  },
+  "__metadata": {
+    "installedTimestamp": 1796133347551,
+    "targetPlatform": "undefined",
+    "size": 162723640
+  },
+  "author": {
+    "name": "Hwang"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/HoangTung108/LLMChat.git"
+  },
+  "homepage": "https://github.com/HoangTung108/LLMChat",
+  "bugs": {
+    "url": "https://github.com/HoangTung108/LLMChat/issues"
+  },
+  "extensionKind": [
+    "ui"
+  ],
+  "files": [
+    "out",
+    "media",
+    "chat.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1"
+  }
+}
