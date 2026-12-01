@@ -102,10 +102,9 @@
     }
   },
   "scripts": {
-    "check": "node --check out/extension.js && node --check out/router.js && node --check out/routerUpdates.js && node --check media/chat.js && node --check media/settings.js && node --check scripts/run-chat.js",
-    "package": "vsce package",
-    "vscode:prepublish": "npm run check",
-    "chat": "node scripts/run-chat.js"
+    "check": "node --check out/extension.js && node --check out/router.js && node --check out/routerUpdates.js && node --check media/chat.js && node --check media/settings.js && node --check scripts/run-chat.js && node --check scripts/standalone.js && node --check standalone/chat.js",
+    "chat": "node scripts/standalone.js",
+    "chat:vscode": "node scripts/run-chat.js"
   },
   "__metadata": {
     "installedTimestamp": 1796133347551,
@@ -133,8 +132,5 @@
     "chat.svg",
     "README.md",
     "LICENSE"
-  ],
-  "devDependencies": {
-    "@vscode/vsce": "4.1.1"
-  }
+  ]
 }

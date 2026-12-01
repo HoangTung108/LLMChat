@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="llmchat-session" content="__LOCAL_SESSION__">
+<title>LLMChat</title>
+<link rel="stylesheet" href="/chat.css">
+<main>
+  <header><h1>LLMChat</h1><button id="reset" type="button">New chat</button></header>
+  <details>
+    <summary>Connection</summary>
+    <div class="connection">
+      <label for="key">FreeLLMAPI key</label>
+      <input id="key" type="password" autocomplete="off" placeholder="Uses the environment key if available">
+      <button id="start" type="button">Start router</button>
+      <button id="refresh" type="button">Refresh models</button>
+      <p><a href="http://127.0.0.1:31415" target="_blank" rel="noopener">FreeLLMAPI dashboard</a></p>
+    </div>
+  </details>
+  <section id="messages" role="log" aria-label="Conversation"></section>
+  <footer>
+    <p id="status" role="status"></p>
+    <form id="composer">
+      <textarea id="prompt" aria-label="Message" placeholder="Ask anything..." rows="3" required></textarea>
+      <div class="controls"><select id="model" aria-label="Model"><option value="auto">Auto</option></select><button id="send">Send</button><button id="stop" type="button" hidden>Stop</button></div>
+    </form>
+  </footer>
+</main>
+<script src="/chat.js" defer></script>
+</html>
