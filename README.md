@@ -1,26 +1,46 @@
-﻿# LLMchat
+# LLMchat
 
-LLMchat is a desktop VS Code extension by **Hwang** for chatting through FreeLLMAPI or a compatible API endpoint.
+LLMchat is a desktop VS Code extension by **Hwang**. It streams replies from FreeLLMAPI or a compatible API and keeps your chat beside your project.
 
-- Stream replies, attach UTF-8 text files, and reopen workspace chat history.
-- Choose models and view API usage and quota from the chat composer.
-- Manage the API endpoint, credential, and agent skills in the Settings editor.
-- Use Analyze project to send a bounded inventory and selected source excerpts from a trusted workspace to the configured API.
+## Quick start
 
-## Run directly from the repository
+Clone the repository, then open the project you want to chat about:
 
-Run `npm run chat -- <project-path>` from a clone to open the chat in a dedicated VS Code Extension Development Host. The project path is optional and defaults to the current folder. You can also open this repository in VS Code and press F5 to select **Run LLMchat from source**. A VSIX is only needed for distribution.
+```sh
+git clone https://github.com/HoangTung108/LLMChat.git
+cd LLMChat
+npm run chat -- "/path/to/your/project"
+```
 
-## Local FreeLLMAPI
+This opens a dedicated **Extension Development Host** window. Select **LLMchat** in its Activity Bar. Omit the project path to open the current folder. You can also open this repository in VS Code and use **F5 → Run LLMchat from source**.
 
-Open **LLMchat → Settings → FreeLLMAPI → Start router**. LLMchat uses an existing FreeLLMAPI router on port 31415 if available, or downloads and starts the official desktop runtime. With the default local endpoint, sending a chat also starts the router if needed. Use **Open dashboard** to configure providers and get a unified API key, then save the key in LLMchat Settings. Keys are stored in VS Code SecretStorage.
+## Connect to a model
 
-The updater supports Windows x64, Linux x64, and macOS x64/arm64. It chooses the matching stable release from [FreeLLMAPI Releases](https://github.com/tashfeenahmed/freellmapi/releases) and verifies the published SHA-256 checksum. Updates are checked when LLMchat activates and every six hours thereafter. The staged version is selected on the next router start. You can also check manually from Settings. The local runtime requires a supported desktop environment. On other architectures, configure an existing compatible API endpoint.
+1. Open **LLMchat → ⚙ → FreeLLMAPI**.
+2. Choose **Open dashboard** to start the local router if needed, set up your providers, and get a unified API key.
+3. Save the key in LLMchat Settings, then pick a model in the composer. You can also enter an existing Responses or Chat Completions API endpoint.
+
+The default endpoint is `http://127.0.0.1:31415/v1/responses`. LLMchat starts the local router when a message needs it. Credentials are stored in VS Code SecretStorage by endpoint origin.
+
+## Chat with your project
+
+- Click **+** to attach up to five UTF-8 text files, each up to 32 KiB.
+- Use chat history to reopen a conversation in the current workspace.
+- Open **API quota** above the composer to see usage and any limits reported by the API.
+- Select **Analyze project** in **Settings → Agent skills** to send a source inventory and selected excerpts from the trusted workspace to your configured endpoint.
+
+## FreeLLMAPI runtime updates
+
+LLMchat selects the official runtime for Windows x64, Linux x64, or macOS x64/arm64. It verifies the published SHA-256 checksum, checks for updates on activation and every six hours, and uses the staged version when the router next starts. You can also check manually in Settings. Other architectures can connect to an existing API endpoint. [FreeLLMAPI releases](https://github.com/tashfeenahmed/freellmapi/releases)
 
 ## Build and publish
 
-- Run `npm ci`, then `npm run check`.
-- Run `npm run package -- --out llmchat-1.2.0.vsix` to create an installable package.
-- To publish, authorize the GitHub workflow in the Visual Studio Marketplace publisher's Trusted Publishing policy for publisher ID `Hwang`. Then run **Publish LLMchat** from GitHub Actions. See the [VS Code publishing documentation](https://code.visualstudio.com/api/working-with-extensions/publishing-extension).
+```sh
+npm ci
+npm run check
+npm run package -- --out llmchat.vsix
+```
 
-LLMchat is licensed under MIT. FreeLLMAPI is a separate [MIT-licensed project](https://github.com/tashfeenahmed/freellmapi/blob/main/LICENSE).
+The **Publish LLMchat** workflow uses Marketplace Trusted Publishing. In [Marketplace publisher management](https://marketplace.visualstudio.com/manage/publishers/), authorize the workflow for publisher `Hwang` using owner `HoangTung108`, repository `LLMChat`, workflow `publish.yml`, and environment `marketplace`. Then run it from [GitHub Actions](https://github.com/HoangTung108/LLMChat/actions/workflows/publish.yml).
+
+[MIT License](LICENSE)
