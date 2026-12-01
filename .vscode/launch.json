@@ -6,7 +6,10 @@
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
-      "args": ["--extensionDevelopmentPath=${workspaceFolder}"]
+      "args": [
+        "--disable-extension=local.codex-chat-ui",
+        "--extensionDevelopmentPath=${workspaceFolder}"
+      ]
     }
   ]
 }

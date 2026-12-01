@@ -5,7 +5,7 @@ const { resolve } = require('node:path');
 
 const extension = resolve(__dirname, '..');
 const workspace = resolve(process.argv[2] || process.cwd());
-const args = ['--new-window', '--extensionDevelopmentPath=' + extension, workspace];
+const args = ['--new-window', '--disable-extension=local.codex-chat-ui', '--extensionDevelopmentPath=' + extension, workspace];
 const configuredCLI = process.env.LLMCHAT_VSCODE_CLI;
 const windows = process.platform === 'win32';
 let binary = configuredCLI || 'code';
