@@ -1,4 +1,4 @@
-name: Publish LLMchat
+name: Publish LLMChat
 
 on:
   workflow_dispatch:

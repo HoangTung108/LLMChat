@@ -68,7 +68,7 @@ async function authorization(context, url) {
     const key = stored || (url.origin === 'http://127.0.0.1:31415'
         ? process.env.FREELMAPI_API_KEY || process.env.FREELLMAPI_API_KEY : undefined);
     if (!key)
-        throw new Error('Set the FreeLLM API key in LLMchat Settings.');
+        throw new Error('Set the FreeLLM API key in LLMChat Settings.');
     return { Authorization: 'Bearer ' + key };
 }
 async function readMetadata(context, resource) {
@@ -158,7 +158,7 @@ function activate(context) {
             settingsTab.reveal();
             return;
         }
-        const tab = vscode.window.createWebviewPanel('llmchat.settings', 'LLMchat Settings', vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: [media] });
+        const tab = vscode.window.createWebviewPanel('llmchat.settings', 'LLMChat Settings', vscode.ViewColumn.Active, { enableScripts: true, localResourceRoots: [media] });
         settingsTab = tab;
         const refresh = async () => {
             let keyStored = false;
@@ -602,7 +602,7 @@ function render(webview, media, settingsPage = false) {
     const asset = (name) => webview.asWebviewUri(vscode.Uri.joinPath(media, name));
     const settingsMarkup = `    <main id="settingsPanel" class="settings-layout">
   <nav class="settings-nav" aria-label="Settings sections">
-    <span class="settings-brand">LLMchat</span>
+    <span class="settings-brand">LLMChat</span>
     <button type="button" data-section="freeLLM" aria-current="true">FreeLLMAPI</button>
     <button type="button" data-section="agent">Agent skills</button>
     <button type="button" data-section="extension">Extension</button>
@@ -663,7 +663,7 @@ function render(webview, media, settingsPage = false) {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src ${webview.cspSource}; script-src 'nonce-${nonce}';">
   <link rel="stylesheet" href="${asset('chat.css')}">
-  <title>LLMchat</title>
+  <title>LLMChat</title>
 </head>
 <body class="${settingsPage ? 'settings-page' : 'chat-page'}">
   ${settingsPage ? settingsMarkup : `<header class="toolbar">

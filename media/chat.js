@@ -59,7 +59,7 @@ function append(message) {
   const item = document.createElement('article');
   item.className = message.role;
   const label = document.createElement('strong');
-  label.textContent = { user: 'You', assistant: 'LLMchat', error: 'Request failed' }[message.role];
+  label.textContent = { user: 'You', assistant: 'LLMChat', error: 'Request failed' }[message.role];
   const body = document.createElement('div');
   body.className = 'content';
   if (message.role === 'assistant') formatAnswer(body, message.content);

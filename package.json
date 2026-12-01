@@ -1,6 +1,6 @@
 {
   "name": "llmchat",
-  "displayName": "LLMchat",
+  "displayName": "LLMChat",
   "description": "Chat in VS Code with FreeLLMAPI and automatic desktop runtime updates.",
   "version": "1.2.1",
   "publisher": "Hwang",
@@ -21,25 +21,25 @@
     "commands": [
       {
         "command": "llmchat.openChat",
-        "title": "Open LLMchat",
-        "category": "LLMchat"
+        "title": "Open LLMChat",
+        "category": "LLMChat"
       },
       {
         "command": "llmchat.toggleChat",
-        "title": "Toggle LLMchat",
-        "category": "LLMchat"
+        "title": "Toggle LLMChat",
+        "category": "LLMChat"
       },
       {
         "command": "llmchat.focusChat",
-        "title": "Focus LLMchat",
-        "category": "LLMchat"
+        "title": "Focus LLMChat",
+        "category": "LLMChat"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
           "id": "llmchat",
-          "title": "LLMchat",
+          "title": "LLMChat",
           "icon": "chat.svg"
         }
       ]
@@ -48,7 +48,7 @@
       "llmchat": [
         {
           "id": "llmchat-panel",
-          "name": "LLMchat",
+          "name": "LLMChat",
           "type": "webview"
         }
       ]
@@ -78,7 +78,7 @@
       }
     ],
     "configuration": {
-      "title": "LLMchat",
+      "title": "LLMChat",
       "properties": {
         "llmchat.endpoint": {
           "type": "string",
@@ -96,7 +96,7 @@
           "type": "string",
           "default": "",
           "scope": "application",
-          "description": "Absolute directory containing agent skills, each in its own folder with a SKILL.md file. Empty uses the LLMchat storage folder."
+          "description": "Absolute directory containing agent skills, each in its own folder with a SKILL.md file. Empty uses the LLMChat storage folder."
         }
       }
     }

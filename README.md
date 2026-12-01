@@ -1,6 +1,6 @@
-# LLMchat
+# LLMChat
 
-LLMchat is a desktop VS Code extension by **Hwang**. It streams replies from FreeLLMAPI or a compatible API and keeps your chat beside your project.
+LLMChat is a desktop VS Code extension by **Hwang**. It streams replies from FreeLLMAPI or a compatible API and keeps your chat beside your project.
 
 ## Quick start
 
@@ -12,15 +12,15 @@ cd LLMChat
 npm run chat -- "/path/to/your/project"
 ```
 
-This opens a dedicated **Extension Development Host** window. Select **LLMchat** in its Activity Bar. Omit the project path to open the current folder. You can also open this repository in VS Code and use **F5 → Run LLMchat from source**.
+This opens a dedicated **Extension Development Host** window. Select **LLMChat** in its Activity Bar. Omit the project path to open the current folder. You can also open this repository in VS Code and use **F5 → Run LLMChat from source**.
 
 ## Connect to a model
 
-1. Open **LLMchat → ⚙ → FreeLLMAPI**.
+1. Open **LLMChat → ⚙ → FreeLLMAPI**.
 2. Choose **Open dashboard** to start the local router if needed, set up your providers, and get a unified API key.
-3. Save the key in LLMchat Settings, then pick a model in the composer. You can also enter an existing Responses or Chat Completions API endpoint.
+3. Save the key in LLMChat Settings, then pick a model in the composer. You can also enter an existing Responses or Chat Completions API endpoint.
 
-The default endpoint is `http://127.0.0.1:31415/v1/responses`. LLMchat starts the local router when a message needs it. Credentials are stored in VS Code SecretStorage by endpoint origin.
+The default endpoint is `http://127.0.0.1:31415/v1/responses`. LLMChat starts the local router when a message needs it. Credentials are stored in VS Code SecretStorage by endpoint origin.
 
 ## Chat with your project
 
@@ -31,7 +31,7 @@ The default endpoint is `http://127.0.0.1:31415/v1/responses`. LLMchat starts th
 
 ## FreeLLMAPI runtime updates
 
-LLMchat selects the official runtime for Windows x64, Linux x64, or macOS x64/arm64. It verifies the published SHA-256 checksum, checks for updates on activation and every six hours, and uses the staged version when the router next starts. You can also check manually in Settings. Other architectures can connect to an existing API endpoint. [FreeLLMAPI releases](https://github.com/tashfeenahmed/freellmapi/releases)
+LLMChat selects the official runtime for Windows x64, Linux x64, or macOS x64/arm64. It verifies the published SHA-256 checksum, checks for updates on activation and every six hours, and uses the staged version when the router next starts. You can also check manually in Settings. Other architectures can connect to an existing API endpoint. [FreeLLMAPI releases](https://github.com/tashfeenahmed/freellmapi/releases)
 
 ## Build and publish
 
@@ -41,6 +41,6 @@ npm run check
 npm run package -- --out llmchat.vsix
 ```
 
-The **Publish LLMchat** workflow uses Marketplace Trusted Publishing. In [Marketplace publisher management](https://marketplace.visualstudio.com/manage/publishers/), authorize the workflow for publisher `Hwang` using owner `HoangTung108`, repository `LLMChat`, workflow `publish.yml`, and environment `marketplace`. Then run it from [GitHub Actions](https://github.com/HoangTung108/LLMChat/actions/workflows/publish.yml).
+The **Publish LLMChat** workflow uses Marketplace Trusted Publishing. In [Marketplace publisher management](https://marketplace.visualstudio.com/manage/publishers/), authorize the workflow for publisher `Hwang` using owner `HoangTung108`, repository `LLMChat`, workflow `publish.yml`, and environment `marketplace`. Then run it from [GitHub Actions](https://github.com/HoangTung108/LLMChat/actions/workflows/publish.yml).
 
 [MIT License](LICENSE)

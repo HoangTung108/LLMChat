@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Run LLMchat from source",
+      "name": "Run LLMChat from source",
       "type": "extensionHost",
       "request": "launch",
       "runtimeExecutable": "${execPath}",
