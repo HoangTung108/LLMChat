@@ -18,6 +18,10 @@ Select **LLMChat** in the Activity Bar of the new VS Code window. Omit the path 
 - Ask for a change, then click **Review edit** on the proposal. VS Code opens a diff. Click **Apply edit** to apply it, then save the document.
 - Edits require a trusted workspace. LLMChat applies a proposal only if the original excerpt matches exactly once and the file has not changed since the preview.
 
+## Graphics skills
+
+In **Settings ? Agent skills**, select **Build 2D graphics** for SVG, Canvas, or Unity 2D, or **Build 3D graphics** for Unity, Three.js, or Blender Python. These skills guide the model to generate code and integration steps for the current project. Review proposed file edits in VS Code.
+
 ## FreeLLMAPI
 
 In **LLMChat → Settings → FreeLLMAPI**, open the dashboard to configure providers and copy a unified API key. Save it in Settings, or use the existing `FREELMAPI_API_KEY`/`FREELLMAPI_API_KEY` environment variable with the default router. Sending a chat to the default endpoint starts the router if needed.

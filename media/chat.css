@@ -310,3 +310,13 @@ article.assistant .content { min-width: 0; }
 .submit-action:focus-visible { outline: 1px solid var(--vscode-focusBorder); outline-offset: 2px; }
 .preview-edit { display: block; max-width: 100%; margin: 7px 0; padding: 5px 9px; overflow-wrap: anywhere; text-align: left; border: 1px solid var(--vscode-button-border, transparent); border-radius: 6px; background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); }
 .preview-edit:hover { background: var(--vscode-button-secondaryHoverBackground); }
+.chat-page .content { line-height: 1.62; }
+.chat-page .content :is(p, ul, ol) { margin-bottom: 10px; }
+.chat-page .content h3 { margin: 13px 0 5px; }
+.chat-page .content h3:first-child { margin-top: 0; }
+.answer-code { margin: 8px 0 11px; min-width: 0; overflow: hidden; border: 1px solid var(--vscode-widget-border, transparent); border-radius: 8px; }
+.answer-code figcaption { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 9px; font-size: .85em; color: var(--vscode-descriptionForeground); background: var(--vscode-editorWidget-background); }
+.answer-code figcaption button { border: 0; border-radius: 4px; padding: 3px 6px; background: transparent; color: var(--vscode-foreground); }
+.answer-code figcaption button:hover { background: var(--vscode-toolbar-hoverBackground); }
+.content .answer-code pre { margin: 0; border-radius: 0; }
+.content .answer-code pre > code { padding: 0; background: transparent; }

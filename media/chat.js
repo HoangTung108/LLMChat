@@ -23,6 +23,7 @@ let attachments = [];
 const attachmentList = document.getElementById('attachments');
 const addFile = document.getElementById('addFile');
 let partial = '';
+const copyActions = new Map();
 let queued = '';
 let stopping = false;
 let live;
@@ -160,11 +161,29 @@ function formatAnswer(body, text) {
           }
         } catch { /* Display malformed proposals as plain code. */ }
       }
+      const panel = document.createElement('figure');
+      panel.className = 'answer-code';
+      const toolbar = document.createElement('figcaption');
+      const language = document.createElement('span');
+      language.textContent = blocks[index - 1].trim().split(/\s+/)[0] || 'Code';
+      const copy = document.createElement('button');
+      copy.type = 'button';
+      copy.textContent = 'Copy';
+      copy.setAttribute('aria-label', 'Copy ' + language.textContent + ' code');
+      const codeText = block.replace(/\n$/, '');
+      copy.addEventListener('click', () => {
+        const id = crypto.randomUUID();
+        copyActions.set(id, copy);
+        setTimeout(() => copyActions.delete(id), 4000);
+        vscode.postMessage({ type: 'copyCode', id, text: codeText });
+      });
       const pre = document.createElement('pre');
       const code = document.createElement('code');
-      code.textContent = block.replace(/\n$/, '');
+      code.textContent = codeText;
       pre.append(code);
-      body.append(pre);
+      toolbar.append(language, copy);
+      panel.append(toolbar, pre);
+      body.append(panel);
       return;
     }
     let list;
@@ -361,6 +380,15 @@ document.querySelectorAll('[data-prompt]').forEach(button => {
 document.getElementById('reset').addEventListener('click', () => openSession());
 
 window.addEventListener('message', ({ data }) => {
+  if (data.type === 'copiedCode') {
+    const button = copyActions.get(data.id);
+    copyActions.delete(data.id);
+    if (button) {
+      button.textContent = 'Copied';
+      setTimeout(() => { button.textContent = 'Copy'; }, 1500);
+    }
+    return;
+  }
   if (data.type === 'history') {
     if (loaded) return;
     loaded = true;
