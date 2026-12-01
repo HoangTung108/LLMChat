@@ -1,6 +1,6 @@
-# LLMChat
+# LLMChat Studio
 
-LLMChat is a VS Code chat for reading and editing code in the open workspace. It runs directly from this repository with Node.js 22 or newer.
+Chat with your code and review changes in VS Code using FreeLLMAPI.
 
 ## Open a project
 
