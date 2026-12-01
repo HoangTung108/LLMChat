@@ -1,9 +1,23 @@
 const vscode = acquireVsCodeApi();
 const skill = document.getElementById('skill');
+const updateButton = document.querySelector('[data-action="checkRouterUpdate"]');
+const copyButton = document.querySelector('[data-action="copyPath"]');
+const copyStatus = document.getElementById('copyPathStatus');
+let copyTimer;
 skill.disabled = true;
 window.addEventListener('message', ({ data }) => {
   if (data.type === 'routerUpdate') {
     document.getElementById('routerUpdateStatus').textContent = data.text;
+    updateButton.disabled = data.busy;
+    updateButton.querySelector('span').textContent = data.busy ? 'Checking...' : 'Check for updates';
+    return;
+  }
+  if (data.type === 'copyPathResult') {
+    clearTimeout(copyTimer);
+    copyButton.disabled = false;
+    copyButton.querySelector('span').textContent = data.ok ? 'Copied' : 'Try again';
+    copyStatus.textContent = data.ok ? 'Installation path copied' : 'Could not copy the installation path';
+    copyTimer = setTimeout(() => { copyButton.querySelector('span').textContent = 'Copy path'; }, 2200);
     return;
   }
   if (data.type === 'router') {
@@ -30,7 +44,11 @@ window.addEventListener('message', ({ data }) => {
 });
 skill.addEventListener('change', () => vscode.postMessage({ type: 'selectSkill', value: skill.value }));
 document.querySelectorAll('[data-action]').forEach(button => {
-  button.addEventListener('click', () => vscode.postMessage({ type: button.dataset.action }));
+  button.addEventListener('click', () => {
+    if (button === updateButton || button === copyButton) button.disabled = true;
+    if (button === copyButton) copyStatus.textContent = '';
+    vscode.postMessage({ type: button.dataset.action });
+  });
 });
 vscode.postMessage({ type: 'skillsRefresh' });
 

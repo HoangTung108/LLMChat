@@ -241,16 +241,35 @@ function toggleHistory(open) {
   historyToggle.setAttribute('aria-expanded', String(open));
   if (!open) return;
   historyList.replaceChildren();
-  if (!sessions.length) historyList.textContent = 'No conversations yet';
+  if (!sessions.length) {
+    const empty = document.createElement('p');
+    empty.className = 'history-empty';
+    empty.textContent = 'Conversations will appear here after you send a message.';
+    historyList.append(empty);
+  }
   for (const session of sessions) {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = session.title;
+    const label = document.createElement('strong');
+    label.textContent = session.title;
     button.title = session.title;
+    button.append(label);
+    const latest = [...session.messages].reverse().find(message => message.content && message.role !== 'error');
+    const summary = latest?.content.replace(/\s+/g, ' ').trim().slice(0, 110);
+    if (summary && summary !== session.title) {
+      const preview = document.createElement('span');
+      preview.textContent = summary;
+      button.append(preview);
+    }
     if (session.id === active) button.setAttribute('aria-current', 'true');
-    button.addEventListener('click', () => openSession(session));
+    button.addEventListener('click', () => {
+      if (session.id === active) closeHistory();
+      else openSession(session);
+    });
     historyList.append(button);
   }
+  (historyList.querySelector('[aria-current]') || historyList.querySelector('button')
+    || document.getElementById('closeHistory')).focus();
 }
 
 function persist() {
@@ -286,7 +305,19 @@ function openSession(session, saveSelection = true) {
   scrollToEnd();
 }
 
+function closeHistory() {
+  toggleHistory(false);
+  historyToggle.focus();
+}
+
 historyToggle.addEventListener('click', () => toggleHistory(historyPanel.hidden));
+document.getElementById('closeHistory').addEventListener('click', closeHistory);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !historyPanel.hidden) {
+    event.preventDefault();
+    closeHistory();
+  }
+});
 
 function save() {
   vscode.setState({ model: configuredModel === undefined ? state.model : model.value, defaultModel: configuredModel ?? state.defaultModel, draft: input.value });

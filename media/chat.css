@@ -320,3 +320,47 @@ article.assistant .content { min-width: 0; }
 .answer-code figcaption button:hover { background: var(--vscode-toolbar-hoverBackground); }
 .content .answer-code pre { margin: 0; border-radius: 0; }
 .content .answer-code pre > code { padding: 0; background: transparent; }
+.settings-page .settings-section button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid var(--vscode-button-border, transparent);
+  border-radius: 7px;
+  background: var(--vscode-button-secondaryBackground, var(--vscode-editorWidget-background));
+  color: var(--vscode-button-secondaryForeground, var(--vscode-foreground));
+  transition: background-color 120ms ease, opacity 120ms ease;
+}
+.settings-page .settings-section button:hover:enabled { background: var(--vscode-button-secondaryHoverBackground, var(--vscode-toolbar-hoverBackground)); }
+.settings-page .settings-section button:disabled { opacity: .55; cursor: default; }
+.settings-page .settings-section .settings-primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.settings-page .settings-section .settings-primary:hover:enabled { background: var(--vscode-button-hoverBackground); }
+.settings-section button svg { flex: none; }
+[data-action="checkRouterUpdate"], [data-action="copyPath"] { min-width: 106px; }
+[data-action="checkRouterUpdate"]:disabled svg { animation: update-spin 1.2s linear infinite; }
+@keyframes update-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { [data-action="checkRouterUpdate"]:disabled svg { animation: none; } }
+#historyToggle { display: inline-grid; place-items: center; }
+#historyToggle[aria-expanded="true"] { background: var(--vscode-toolbar-activeBackground, var(--vscode-toolbar-hoverBackground)); }
+#historyPanel { max-height: min(42vh, 340px); padding: 0 7px 7px; margin-top: 5px; }
+.historyHeader {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px;
+  background: var(--vscode-editorWidget-background, var(--vscode-input-background));
+}
+.historyHeader h2 { margin: 0; font-size: .95em; font-weight: 600; }
+.historyHeader button { border: 0; border-radius: 5px; background: transparent; width: 25px; height: 25px; font-size: 17px; }
+.historyHeader button:hover { background: var(--vscode-toolbar-hoverBackground); }
+#historyList button { display: grid; gap: 2px; width: 100%; padding: 7px 8px; border-radius: 7px; }
+#historyList button[aria-current] { box-shadow: inset 2px 0 var(--vscode-focusBorder); }
+#historyList button > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#historyList button strong { font-weight: 600; }
+#historyList button span, .history-empty { color: var(--vscode-descriptionForeground); font-size: .86em; }
+.history-empty { margin: 6px 5px 9px; }

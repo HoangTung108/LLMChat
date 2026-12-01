@@ -140,14 +140,14 @@ function activate(context) {
     const runtimeRoot = (0, node_path_1.join)(context.globalStorageUri.fsPath, 'runtime');
     let updateTask;
     let updateStatus = 'Waiting for update check';
-    const showUpdate = () => settingsTab?.webview.postMessage({ type: 'routerUpdate', text: updateStatus });
+    const showUpdate = () => settingsTab?.webview.postMessage({ type: 'routerUpdate', text: updateStatus, busy: Boolean(updateTask) });
     const checkUpdates = () => {
         if (updateTask) return updateTask;
         updateStatus = 'Checking GitHub Releases…';
-        void showUpdate();
         updateTask = stageLatest(runtimeRoot).then(text => { updateStatus = text; }).catch(error => {
             updateStatus = 'Update unavailable: ' + error.message;
         }).finally(() => { updateTask = undefined; void showUpdate(); });
+        void showUpdate();
         return updateTask;
     };
     const firstCheck = setTimeout(checkUpdates, 5000);
@@ -239,6 +239,7 @@ function activate(context) {
                         break;
                     case 'copyPath':
                         await vscode.env.clipboard.writeText(context.extensionPath);
+                        await tab.webview.postMessage({ type: 'copyPathResult', ok: true });
                         break;
                     case 'uninstall':
                         await vscode.commands.executeCommand('workbench.extensions.search', '@id:' + context.extension.id);
@@ -246,6 +247,9 @@ function activate(context) {
                 }
             }
             catch (error) {
+                if (message?.type === 'copyPath') {
+                    await tab.webview.postMessage({ type: 'copyPathResult', ok: false });
+                }
                 if (message?.type === 'startRouter' || message?.type === 'openDashboard') {
                     await tab.webview.postMessage({ type: 'router', text: 'FreeLLMAPI failed to start' });
                 }
@@ -649,7 +653,7 @@ function render(webview, media, settingsPage = false) {
         <div class="settingsActions"><button type="button" data-action="startRouter">Start router</button><button type="button" data-action="openDashboard">Open dashboard</button></div>
       </div>
       <div class="settings-row"><div><strong>Runtime updates</strong><p id="routerUpdateStatus" role="status">Checking update status</p></div>
-        <button type="button" data-action="checkRouterUpdate">Check for updates</button>
+        <button type="button" data-action="checkRouterUpdate"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7a5.6 5.6 0 1 0-.7 4M13.5 3.5V7h-3.4"/></svg><span>Check for updates</span></button>
       </div>
       <h2>Connection</h2>
       <form id="connection" class="connection-settings">
@@ -658,7 +662,7 @@ function render(webview, media, settingsPage = false) {
         <label for="defaultModel">Default model</label><input id="defaultModel" required>
         <label for="apiKey">API key</label><input id="apiKey" type="password" autocomplete="new-password">
         <span id="keyStatus" role="status"></span>
-        <div class="settingsActions"><button type="submit">Save connection</button><button type="button" data-action="clearKey">Remove saved key</button></div>
+        <div class="settingsActions"><button class="settings-primary" type="submit">Save connection</button><button type="button" data-action="clearKey">Remove saved key</button></div>
       </form>
     </section>
     <section id="agent" class="settings-section" hidden>
@@ -686,7 +690,7 @@ function render(webview, media, settingsPage = false) {
     </section>
     <section id="extension" class="settings-section" hidden>
       <h1>Extension</h1>
-      <div class="settings-row"><div><strong>Installation path</strong><p id="installPath"></p></div><button type="button" data-action="copyPath">Copy path</button></div>
+      <div class="settings-row"><div><strong>Installation path</strong><p id="installPath"></p><span id="copyPathStatus" role="status" class="sr-only"></span></div><button type="button" data-action="copyPath"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.4" y="5.4" width="8.3" height="8.3" rx="1.5"/><path d="M3.5 10.5H3a1 1 0 0 1-1-1v-6a1.5 1.5 0 0 1 1.5-1.5h6a1 1 0 0 1 1 1v.5"/></svg><span>Copy path</span></button></div>
       <div class="settings-row"><div><strong>VS Code preferences</strong><p>Manage the extension settings and installation.</p></div><div class="settingsActions"><button type="button" data-action="settings">Edit settings</button><button type="button" data-action="uninstall">Uninstall…</button></div></div>
     </section>
   </div>
@@ -704,9 +708,15 @@ function render(webview, media, settingsPage = false) {
 <body class="${settingsPage ? 'settings-page' : 'chat-page'}">
   ${settingsPage ? settingsMarkup : `<header class="toolbar">
     <span id="conversationTitle">New chat</span>
-    <div class="actions"><button id="historyToggle" type="button" aria-label="Chat history" aria-controls="historyPanel" aria-expanded="false" title="Chat history">&#9776;</button><button id="settingsToggle" type="button" aria-label="Settings" title="Settings">&#9881;</button><button id="reset" type="button" title="New chat" aria-label="New chat">+</button></div>
+    <div class="actions"><button id="historyToggle" type="button" aria-label="Chat history" aria-controls="historyPanel" aria-expanded="false" title="Chat history"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.4 7a5.6 5.6 0 1 1 1.2 4.6M2.4 3.7V7h3.2M8 5v3l2 1.4"/></svg></button><button id="settingsToggle" type="button" aria-label="Settings" title="Settings">&#9881;</button><button id="reset" type="button" title="New chat" aria-label="New chat">+</button></div>
   </header>
-  <section id="historyPanel" aria-label="Chat history" hidden><div class="historyHeading">Recent chats</div><div id="historyList"></div></section>
+  <section id="historyPanel" aria-labelledby="historyHeading" hidden>
+    <header class="historyHeader">
+      <h2 id="historyHeading">Chat history</h2>
+      <button type="button" id="closeHistory" title="Close history" aria-label="Close history">&#215;</button>
+    </header>
+    <div id="historyList"></div>
+  </section>
   <main id="thread" aria-label="Conversation">
     <section id="welcome">
       <div class="mark" aria-hidden="true">&gt;_</div>
