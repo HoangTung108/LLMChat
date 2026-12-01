@@ -13,8 +13,8 @@ jobs:
     environment: marketplace
     steps:
       - uses: actions/checkout@v5
-        with:
-          ref: main
+        env:
+          GIT_DEFAULT_HASH: sha256
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
