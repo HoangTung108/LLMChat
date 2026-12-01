@@ -435,6 +435,11 @@ function activate(context) {
                         await progress('Reading workspace');
                         prompt = await (0, projectContext_1.projectContext)(prompt, request.signal);
                     }
+                    if (apiEndpoint().origin === router_1.routerOrigin && !(await (0, router_1.routerIsRunning)())) {
+                        await progress('Starting FreeLLMAPI');
+                        await startRouter();
+                    }
+                    request.signal.throwIfAborted();
                     await progress('Sending request');
                     const result = await getResponse(context, prompt, model, skill, normalizeTurns(message.turns), request.signal, async (delta) => {
                         if (pending === request)
