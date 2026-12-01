@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 'use strict';
 
 const { execFileSync, spawn } = require('node:child_process');

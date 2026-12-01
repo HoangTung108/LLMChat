@@ -133,7 +133,13 @@
     "chat.svg",
     "README.md",
     "LICENSE",
-    "icon.png"
+    "icon.png",
+    "scripts/run-chat.js",
+    "scripts/standalone.js",
+    "standalone"
   ],
-  "icon": "icon.png"
+  "icon": "icon.png",
+  "bin": {
+    "llmchat": "scripts/run-chat.js"
+  }
 }
