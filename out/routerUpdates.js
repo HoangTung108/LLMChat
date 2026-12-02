@@ -8,6 +8,8 @@ const { join } = require('node:path');
 const { Readable, Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { promisify } = require('node:util');
+// Electron treats .asar paths as virtual directories. Validate the physical archive.
+const physicalFs = process.versions.electron ? require('original-fs').promises : require('node:fs/promises');
 
 const api = 'https://api.github.com/repos/tashfeenahmed/freellmapi/releases/latest';
 const releases = 'https://github.com/tashfeenahmed/freellmapi/releases/download/';
@@ -26,6 +28,16 @@ function compareVersions(left, right) {
   return 0;
 }
 
+async function validateRuntime(folder, runtime) {
+  const executable = join(folder, runtime.executable);
+  await access(executable);
+  if (runtime.id === 'win-x64') {
+    const archive = await physicalFs.stat(join(folder, 'resources', 'app.asar'));
+    if (!archive.isFile() || archive.size === 0) throw new Error('FreeLLMAPI app.asar is not a valid file.');
+  }
+  return executable;
+}
+
 async function latestInstalled(root, runtime = platformRuntime()) {
   if (!runtime) return;
   const entries = await readdir(root, { withFileTypes: true }).catch(error => {
@@ -37,8 +49,7 @@ async function latestInstalled(root, runtime = platformRuntime()) {
     .sort((a, b) => compareVersions(b.version, a.version));
   for (const candidate of candidates) {
     try {
-      const executable = join(candidate.dir, runtime.executable);
-      await access(executable);
+      const executable = await validateRuntime(candidate.dir, runtime);
       return { ...candidate, executable };
     } catch { /* Skip incomplete installations. */ }
   }
@@ -65,8 +76,7 @@ async function extract(archive, staging, runtime) {
   ], { windowsHide: true, timeout: 120000, env: { ...process.env, HWANG_ROUTER_ARCHIVE: archive, HWANG_ROUTER_STAGING: staging } });
   const entries = await readdir(staging, { withFileTypes: true });
   const folder = entries.length === 1 && entries[0].isDirectory() ? join(staging, entries[0].name) : staging;
-  await access(join(folder, runtime.executable));
-  await access(join(folder, 'resources', 'app.asar'));
+  await validateRuntime(folder, runtime);
   return folder;
 }
 
@@ -110,7 +120,7 @@ async function stageLatest(root) {
     try {
       await rename(folder, destination);
     } catch (error) {
-      try { await access(join(destination, runtime.executable)); }
+      try { await validateRuntime(destination, runtime); }
       catch { throw error; }
     }
     return 'FreeLLMAPI ' + version + ' is ready for the next router start.';
