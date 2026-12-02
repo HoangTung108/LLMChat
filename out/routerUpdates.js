@@ -2,9 +2,9 @@
 
 const { createHash } = require('node:crypto');
 const { createWriteStream } = require('node:fs');
-const { access, chmod, mkdir, mkdtemp, readdir, rename, unlink } = require('node:fs/promises');
+const { access, chmod, mkdir, mkdtemp, readdir, rename } = require('node:fs/promises');
 const { execFile } = require('node:child_process');
-const { join } = require('node:path');
+const { join, resolve } = require('node:path');
 const { Readable, Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { promisify } = require('node:util');
@@ -98,6 +98,7 @@ async function stageLatest(root) {
     throw new Error('No matching release asset with a valid SHA-256 digest.');
   }
 
+  root = resolve(root);
   await mkdir(root, { recursive: true });
   const temporary = await mkdtemp(join(root, 'download-'));
   const archive = join(temporary, name);
@@ -125,7 +126,8 @@ async function stageLatest(root) {
     }
     return 'FreeLLMAPI ' + version + ' is ready for the next router start.';
   } finally {
-    await unlink(archive).catch(() => {});
+    // Only remove the staging directory created for this download.
+    await physicalFs.rm(temporary, { recursive: true, force: true }).catch(() => {});
   }
 }
 
